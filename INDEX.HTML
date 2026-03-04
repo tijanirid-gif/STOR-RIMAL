@@ -1,0 +1,1146 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>RIMAL</title>
+  <meta name="description" content="RIMAL — Boutique." />
+
+  <style>
+    :root{
+      --bg0:#05060a;
+      --bg1:#070915;
+      --panel: rgba(255,255,255,.035);
+      --text:#f3f4f6;
+      --muted:#a8acb7;
+      --border:rgba(255,255,255,.10);
+      --shadow: 0 22px 70px rgba(0,0,0,.60);
+
+      --gold1:#ffe08a;
+      --gold2:#d4a13a;
+      --gold3:#b57b16;
+
+      --wa1:#25D366;
+      --wa2:#10b981;
+
+      --radius:18px;
+      --radius2:26px;
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      color:var(--text);
+      background:
+        radial-gradient(1100px 520px at 50% -10%, rgba(255,224,138,.16), transparent 58%),
+        radial-gradient(900px 520px at 18% 18%, rgba(11,58,47,.35), transparent 62%),
+        radial-gradient(900px 520px at 82% 16%, rgba(11,27,58,.35), transparent 62%),
+        radial-gradient(900px 520px at 60% 90%, rgba(58,11,47,.22), transparent 62%),
+        linear-gradient(180deg, var(--bg1), var(--bg0));
+      line-height:1.6;
+      overflow-x:hidden;
+    }
+
+    /* ✅ منع الscroll ديال الصفحة ملي كيتحلّ المودال (مهم فالموبايل) */
+    body.modal-open{ overflow:hidden; }
+
+    a{color:inherit; text-decoration:none}
+    .wrap{max-width:1120px; margin:0 auto; padding:16px 16px 72px;}
+
+    /* Topbar */
+    .topbar{
+      position:sticky; top:0; z-index:40;
+      background: rgba(5,6,10,.68);
+      backdrop-filter: blur(14px);
+      border-bottom:1px solid rgba(255,255,255,.09);
+    }
+    .topbar-inner{
+      max-width:1120px; margin:0 auto; padding:12px 16px;
+      display:flex; align-items:center; justify-content:space-between; gap:12px;
+    }
+    .brand{display:flex; flex-direction:column; gap:2px}
+
+    /* PRO LOGO STYLE */
+    .brand strong{
+      font-family: ui-serif, "Didot", "Bodoni 72", "Bodoni MT", "Times New Roman", serif;
+      letter-spacing: 8px;
+      font-weight: 900;
+      line-height: 1;
+      background: linear-gradient(135deg, var(--gold1), var(--gold2), var(--gold3));
+      -webkit-background-clip:text; background-clip:text; color:transparent;
+      -webkit-text-stroke: 0.8px rgba(255,224,138,.22);
+      text-shadow:
+        0 10px 34px rgba(212,161,58,.22),
+        0 0 18px rgba(255,224,138,.10);
+    }
+    .brand span{color:var(--muted); font-size:12px}
+
+    .chip{
+      border:1px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.04);
+      padding:10px 14px;
+      border-radius:999px;
+      font-weight:1000;
+      font-size:12px;
+      cursor:pointer;
+      user-select:none;
+      color:var(--text);
+      transition: transform .12s ease, background .12s ease, border-color .12s ease;
+    }
+    .chip:hover{background: rgba(255,255,255,.07); transform: translateY(-1px); border-color: rgba(255,224,138,.22)}
+    .chip.primary{
+      border:none;
+      background: linear-gradient(135deg, var(--gold1), var(--gold2));
+      color:#1a1200;
+      box-shadow: 0 14px 40px rgba(212,161,58,.20);
+    }
+
+    /* Hero */
+    .hero{
+      margin-top:16px;
+      border:1px solid rgba(255,255,255,.10);
+      border-radius: var(--radius2);
+      padding:60px 18px 48px;
+      background: linear-gradient(180deg, rgba(255,255,255,.055), rgba(255,255,255,.02));
+      box-shadow: var(--shadow);
+      text-align:center;
+      overflow:hidden;
+      position:relative;
+      isolation:isolate;
+    }
+    .hero:before{
+      content:"";
+      position:absolute; inset:-2px;
+      background:
+        radial-gradient(900px 300px at 50% 0%, rgba(255,224,138,.16), transparent 60%),
+        radial-gradient(650px 280px at 18% 22%, rgba(11,58,47,.20), transparent 64%),
+        radial-gradient(650px 280px at 82% 22%, rgba(11,27,58,.22), transparent 64%);
+      pointer-events:none;
+      z-index:-1;
+    }
+
+    .title{
+      margin:0;
+      font-family: ui-serif, "Didot", "Bodoni 72", "Bodoni MT", "Times New Roman", serif;
+      font-size: clamp(50px, 7.6vw, 96px);
+      letter-spacing: 16px;
+      font-weight: 900;
+      text-transform: uppercase;
+
+      background: linear-gradient(120deg,
+        rgba(255,224,138,1) 0%,
+        rgba(212,161,58,1) 28%,
+        rgba(255,255,255,.95) 45%,
+        rgba(212,161,58,1) 62%,
+        rgba(181,123,22,1) 100%
+      );
+      -webkit-background-clip:text; background-clip:text; color:transparent;
+
+      -webkit-text-stroke: 1.2px rgba(0,0,0,.40);
+      text-shadow:
+        0 14px 55px rgba(0,0,0,.55),
+        0 10px 34px rgba(212,161,58,.20),
+        0 0 24px rgba(255,224,138,.12);
+
+      position:relative;
+      display:inline-block;
+      animation: goldShift 3.8s ease-in-out infinite;
+    }
+    .title:after{
+      content:"";
+      position:absolute;
+      left:-35%;
+      top:-10%;
+      width:55%;
+      height:120%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,.22), transparent);
+      transform: skewX(-18deg);
+      animation: shine 3.2s ease-in-out infinite;
+      mix-blend-mode: screen;
+      pointer-events:none;
+    }
+    @keyframes goldShift{ 0%{filter:brightness(1)} 50%{filter:brightness(1.18)} 100%{filter:brightness(1)} }
+    @keyframes shine{
+      0%{ transform: translateX(-120%) skewX(-18deg); opacity:0; }
+      30%{ opacity:1; }
+      100%{ transform: translateX(320%) skewX(-18deg); opacity:0; }
+    }
+
+    .subtitle{
+      margin:14px auto 0;
+      max-width:900px;
+      color:var(--muted);
+      font-size: 14px;
+    }
+    .hero-actions{margin-top:18px; display:flex; gap:10px; justify-content:center; flex-wrap:wrap;}
+
+    /* Sections */
+    .section{
+      margin-top:16px;
+      border:1px solid rgba(255,255,255,.10);
+      border-radius: var(--radius2);
+      background: var(--panel);
+      box-shadow: 0 12px 35px rgba(0,0,0,.34);
+      overflow:hidden;
+    }
+    .section-head{
+      padding:16px 16px 10px;
+      border-bottom:1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.02);
+      display:flex;
+      justify-content:space-between;
+      align-items:flex-end;
+      gap:12px;
+      flex-wrap:wrap;
+    }
+    .section-head h2{margin:0; font-size:20px}
+    .section-head p{margin:0; color:var(--muted); font-size:12px}
+    #products[hidden]{display:none !important;}
+
+    /* Grid */
+    .grid{
+      display:grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap:14px;
+      padding:16px;
+    }
+    .card{
+      grid-column: span 4;
+      border:1px solid rgba(255,255,255,.10);
+      border-radius: var(--radius);
+      background: rgba(7,9,21,.62);
+      overflow:hidden;
+      box-shadow: 0 10px 25px rgba(0,0,0,.26);
+      cursor:pointer;
+      transition: transform .14s ease, border-color .14s ease, box-shadow .14s ease;
+      outline:none;
+      opacity:0;
+      transform: translateY(10px) scale(.99);
+      animation: cardIn .55s ease forwards;
+    }
+    .card:hover{
+      transform: translateY(-4px) scale(1);
+      border-color: rgba(255,224,138,.30);
+      box-shadow: 0 18px 42px rgba(0,0,0,.34);
+    }
+    @keyframes cardIn{ to{ opacity:1; transform: translateY(0) scale(1); } }
+    @media (max-width: 900px){ .card{grid-column: span 6;} }
+    @media (max-width: 560px){ .card{grid-column: span 12;} }
+
+    .thumb{
+      height:190px;
+      position:relative;
+      background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,0));
+      overflow:hidden;
+    }
+    .thumb img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      display:block;
+      filter:saturate(1.05) contrast(1.05);
+      transform: scale(1.01);
+    }
+    .tag{
+      position:absolute; left:12px; top:12px;
+      border:1px solid rgba(255,255,255,.14);
+      background: rgba(0,0,0,.34);
+      padding:6px 10px;
+      border-radius:999px;
+      font-size:12px;
+      color:rgba(255,255,255,.80);
+      z-index:2;
+      backdrop-filter: blur(10px);
+    }
+
+    /* carousel controls */
+    .navbtn{
+      position:absolute; top:50%; transform:translateY(-50%);
+      border:1px solid rgba(255,255,255,.14);
+      background: rgba(0,0,0,.35);
+      color:#fff;
+      border-radius:12px;
+      padding:10px 12px;
+      cursor:pointer;
+      z-index:3;
+      backdrop-filter: blur(10px);
+    }
+    .navbtn:hover{background: rgba(0,0,0,.55)}
+    .navbtn.left{left:10px}
+    .navbtn.right{right:10px}
+    .count{
+      position:absolute; left:50%; bottom:10px; transform:translateX(-50%);
+      border:1px solid rgba(255,255,255,.14);
+      background: rgba(0,0,0,.35);
+      color:rgba(255,255,255,.85);
+      border-radius:999px;
+      padding:6px 10px;
+      font-size:12px;
+      z-index:3;
+      backdrop-filter: blur(10px);
+    }
+
+    .body{padding:14px; text-align:left}
+    .name{margin:0 0 6px; font-weight:1000; font-size:16px}
+    .desc{margin:0; color:var(--muted); font-size:13px}
+    .row{display:flex; justify-content:space-between; align-items:center; gap:10px; margin-top:12px}
+    .price{
+      font-size:18px;
+      font-weight:1000;
+      background: linear-gradient(135deg, var(--gold1), var(--gold2));
+      -webkit-background-clip:text; background-clip:text; color:transparent;
+    }
+    .small{color:var(--muted); font-size:12px}
+
+    /* ✅ About accordion */
+    .acc-btn{
+      width:100%;
+      background: transparent;
+      border:none;
+      color: inherit;
+      cursor:pointer;
+      padding:0;
+      text-align:left;
+      display:flex;
+      align-items:flex-end;
+      justify-content:space-between;
+      gap:10px;
+    }
+    .acc-arrow{
+      width:34px; height:34px;
+      border-radius:12px;
+      border:1px solid rgba(255,255,255,.12);
+      background: rgba(0,0,0,.18);
+      display:grid;
+      place-items:center;
+      transition: transform .18s ease, background .18s ease;
+      flex:0 0 auto;
+    }
+    .acc-open .acc-arrow{ transform: rotate(180deg); background: rgba(255,255,255,.06); }
+
+    .acc-content{
+      max-height:0;
+      overflow:hidden;
+      transition: max-height .25s ease;
+    }
+    .acc-open .acc-content{ max-height: 520px; }
+
+    .content{padding:18px 16px 20px;}
+    .box{
+      border:1px solid rgba(255,255,255,.10);
+      border-radius: 18px;
+      background: rgba(255,255,255,.03);
+      padding:16px;
+      text-align:left;
+    }
+    .box p{margin:0 0 12px}
+    .signature{
+      margin-top:10px;
+      font-weight:1000;
+      letter-spacing:2px;
+      background: linear-gradient(135deg, var(--gold1), var(--gold2));
+      -webkit-background-clip:text; background-clip:text; color:transparent;
+      text-transform:uppercase;
+    }
+
+    footer{
+      padding:14px 16px;
+      border-top:1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.02);
+      color:var(--muted);
+      font-size:12px;
+      display:flex;
+      justify-content:space-between;
+      flex-wrap:wrap;
+      gap:10px;
+    }
+
+    /* Modal */
+    .backdrop{
+      position:fixed; inset:0;
+      background: rgba(0,0,0,.62);
+      display:none;
+      z-index:100;
+    }
+    .backdrop.open{display:block}
+
+    .modal{
+      position:fixed; inset:0;
+      display:none;
+      place-items:center;
+      z-index:110;
+      padding:18px;
+      overscroll-behavior: contain;
+    }
+    .modal.open{display:grid}
+
+    /* ✅ FIX MOBILE: المودال كتولي كتسحب + ما كتبلوكيش */
+    .modal-card{
+      width:min(1020px, 100%);
+      border:1px solid rgba(255,224,138,.22);
+      border-radius: 22px;
+      background: rgba(7,9,21,.96);
+      box-shadow: var(--shadow);
+      overflow:hidden;
+
+      max-height: 90svh;   /* مهم فـ iPhone */
+      overflow-y: auto;    /* scroll داخل المودال */
+      -webkit-overflow-scrolling: touch;
+
+      position:relative;
+      transform: translateY(10px) scale(.99);
+      opacity:0;
+      animation: modalIn .22s ease forwards;
+    }
+    @keyframes modalIn{ to{ transform: translateY(0) scale(1); opacity:1; } }
+
+    /* ✅ X ديما باين */
+    .topX{
+      position: sticky;
+      top: 10px;
+      margin-left: auto;
+      right: 12px; /* ما كتأثرش ف sticky ولكن خليه */
+      width:34px;
+      height:34px;
+      border-radius:12px;
+      border:1px solid rgba(255,255,255,.14);
+      background: rgba(0,0,0,.35);
+      color:#fff;
+      cursor:pointer;
+      z-index:999;
+      display:grid;
+      place-items:center;
+      font-weight:900;
+      backdrop-filter: blur(12px);
+      transition: transform .12s ease, background .12s ease;
+      float:right;
+      margin-top:10px;
+      margin-right:10px;
+    }
+    .topX:hover{background: rgba(0,0,0,.55); transform: scale(1.05)}
+
+    .modal-head{
+      display:flex; align-items:center; justify-content:space-between;
+      padding:14px 14px;
+      border-bottom:1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.02);
+      position: sticky;
+      top: 0;
+      z-index: 5;
+    }
+    .modal-head strong{
+      letter-spacing:2px;
+      background: linear-gradient(135deg, var(--gold1), var(--gold2));
+      -webkit-background-clip:text; background-clip:text; color:transparent;
+      font-family: ui-serif, "Didot", "Bodoni 72", "Bodoni MT", "Times New Roman", serif;
+    }
+
+    .modal-body{
+      display:grid;
+      grid-template-columns: 1.15fr .85fr;
+      gap:14px;
+      padding:14px;
+    }
+    @media (max-width: 900px){ .modal-body{grid-template-columns: 1fr;} }
+
+    .preview{
+      border:1px solid rgba(255,255,255,.10);
+      border-radius: 18px;
+      background: rgba(255,255,255,.03);
+      min-height:320px;
+      overflow:hidden;
+      position:relative;
+    }
+    .preview img{
+      width:100%; height:100%;
+      object-fit:cover;
+      display:block;
+    }
+
+    .pane{
+      border:1px solid rgba(255,255,255,.10);
+      border-radius: 18px;
+      background: rgba(255,255,255,.03);
+      padding:14px;
+      display:flex;
+      flex-direction:column;
+      gap:12px;
+      text-align:left;
+    }
+
+    .pill{
+      border:1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.04);
+      border-radius:999px;
+      padding:7px 10px;
+      font-size:12px;
+      color:var(--muted);
+      width:fit-content;
+    }
+
+    .headRow{
+      display:flex;
+      justify-content:space-between;
+      align-items:flex-start;
+      gap:10px;
+    }
+    .headRow h3{margin:0; font-weight:1000; font-size:20px}
+    .muted{color:var(--muted); font-size:13px; margin:0}
+
+    .priceBig{
+      font-size:24px;
+      font-weight:1000;
+      background: linear-gradient(135deg, var(--gold1), var(--gold2));
+      -webkit-background-clip:text; background-clip:text; color:transparent;
+      white-space:nowrap;
+    }
+
+    .grid2{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:10px;
+    }
+    @media (max-width: 420px){ .grid2{grid-template-columns: 1fr;} }
+
+    .field label{
+      display:block;
+      color:var(--muted);
+      font-size:12px;
+      margin-bottom:6px;
+    }
+    input, select{
+      width:100%;
+      border:1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.03);
+      color:var(--text);
+      border-radius:14px;
+      padding:10px 12px;
+      outline:none;
+      font-family:inherit;
+    }
+
+    .sumBox{
+      border:1px solid rgba(255,255,255,.10);
+      background: rgba(0,0,0,.18);
+      border-radius:16px;
+      padding:12px;
+      display:flex;
+      flex-direction:column;
+      gap:8px;
+    }
+    .sumLine{
+      display:flex; justify-content:space-between; gap:10px;
+      color:rgba(255,255,255,.86);
+      font-size:13px;
+    }
+    .sumLine b{font-weight:1000}
+    .sumTotal{
+      display:flex; justify-content:space-between; align-items:center;
+      border-top:1px solid rgba(255,255,255,.10);
+      padding-top:10px;
+      margin-top:6px;
+    }
+
+    .btnRow{display:flex; gap:10px; align-items:center}
+    .btnGhost{
+      border:1px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.04);
+      color:var(--text);
+      padding:12px 14px;
+      border-radius:14px;
+      font-weight:900;
+      cursor:pointer;
+      transition: transform .12s ease, background .12s ease;
+      flex: 1;
+    }
+    .btnGhost:hover{background: rgba(255,255,255,.07); transform: translateY(-1px)}
+
+    /* WhatsApp button */
+    .btnWA{
+      border:none;
+      width:100%;
+      background: linear-gradient(135deg, var(--wa1), var(--wa2));
+      color:#062012;
+      padding:13px 14px;
+      border-radius:14px;
+      font-weight:1000;
+      cursor:pointer;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      gap:10px;
+      box-shadow: 0 16px 45px rgba(37,211,102,.18);
+      transition: transform .12s ease, filter .12s ease;
+    }
+    .btnWA:hover{ transform: translateY(-1px); filter: brightness(1.05); }
+    .waIcon{
+      width:18px; height:18px;
+      background: rgba(0,0,0,.18);
+      border-radius:999px;
+      display:grid; place-items:center;
+      box-shadow: 0 0 0 2px rgba(255,255,255,.14) inset;
+      font-size:12px;
+      font-weight:1000;
+    }
+    .hint{color:var(--muted); font-size:12px; text-align:center}
+    .smallCenter{color:var(--muted); font-size:12px; text-align:center}
+
+    /* Loader */
+    .loaderWrap{
+      display:none;
+      padding:22px 16px;
+      border-bottom:1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.02);
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+    }
+    .loaderWrap.show{display:flex}
+    .loaderTitle{display:flex; flex-direction:column; gap:3px;}
+    .loaderTitle b{
+      letter-spacing:1px;
+      font-size:13px;
+      background: linear-gradient(135deg, var(--gold1), var(--gold2));
+      -webkit-background-clip:text; background-clip:text; color:transparent;
+    }
+    .loaderTitle span{color:var(--muted); font-size:12px}
+    .spinner{
+      width:38px; height:38px;
+      border-radius:999px;
+      border:3px solid rgba(255,255,255,.12);
+      border-top-color: rgba(255,224,138,.85);
+      animation: spin .85s linear infinite;
+      box-shadow: 0 0 0 3px rgba(212,161,58,.10) inset;
+    }
+    @keyframes spin{ to{ transform: rotate(360deg);} }
+
+    /* Toast */
+    .toast{
+      position:fixed;
+      left:50%;
+      bottom:22px;
+      transform:translateX(-50%);
+      background: rgba(0,0,0,.68);
+      border:1px solid rgba(255,255,255,.12);
+      color:rgba(255,255,255,.92);
+      padding:10px 12px;
+      border-radius:14px;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 18px 55px rgba(0,0,0,.45);
+      display:none;
+      z-index:9999;
+      font-size:13px;
+    }
+    .toast.show{display:block}
+
+    @media (max-width: 520px){
+      .title{ letter-spacing: 10px; }
+      .brand strong{ letter-spacing: 5px; }
+    }
+
+    @media (prefers-reduced-motion: reduce){
+      .title, .title:after, .card, .modal-card, .spinner{ animation: none !important; }
+      .card{ opacity:1; transform:none; }
+      .modal-card{ opacity:1; transform:none; }
+      .acc-content{ transition:none; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <strong>RIMAL</strong>
+        <span>Boutique</span>
+      </div>
+      <button class="chip primary" id="openShopTop" type="button">Ouvrir la boutique</button>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <section class="hero">
+      <h1 class="title">RIMAL</h1>
+      <p class="subtitle">Cliquez sur “Ouvrir la boutique” pour afficher les produits.</p>
+      <div class="hero-actions">
+        <button class="chip primary" id="openShopHero" type="button">Ouvrir la boutique</button>
+        <a class="chip" href="#about" id="aboutBtn">About Us</a>
+      </div>
+    </section>
+
+    <section class="section" id="products" hidden>
+      <div class="section-head">
+        <div>
+          <h2>Produits</h2>
+          <p>3 articles • Fiche produit (popup) • Commande via WhatsApp</p>
+        </div>
+      </div>
+
+      <div class="loaderWrap" id="loader">
+        <div class="loaderTitle">
+          <b>RIMAL • Chargement</b>
+          <span>Préparation de la boutique…</span>
+        </div>
+        <div class="spinner" aria-label="Chargement"></div>
+      </div>
+
+      <div class="grid" id="grid"></div>
+
+      <footer>
+        <div>© <span id="y"></span> RIMAL</div>
+        <div>Store</div>
+      </footer>
+    </section>
+
+    <!-- ABOUT (Collapsed by default) -->
+    <section class="section" id="about">
+      <div class="section-head">
+        <button class="acc-btn" id="aboutToggle" type="button" aria-expanded="false">
+          <div>
+            <h2>About Us</h2>
+            <p>Vision • Patrimoine • Mode</p>
+          </div>
+          <div class="acc-arrow" aria-hidden="true">⌄</div>
+        </button>
+      </div>
+
+      <div class="acc-content" id="aboutContent" aria-hidden="true">
+        <div class="content">
+          <div class="box">
+            <p>Ce projet constitue une première étape vers la création d’une marque qui valorise le patrimoine marocain.</p>
+            <p>Mon ambition est de développer cette collection et de la présenter à un public plus large à l’avenir.</p>
+            <p>La mode peut être un puissant moyen de promouvoir notre culture au niveau national et international.</p>
+            <div class="signature">RIMAL</div>
+          </div>
+        </div>
+
+        <footer>
+          <div>RIMAL — Moroccan Heritage Inspired</div>
+          <div>© <span id="y2"></span></div>
+        </footer>
+      </div>
+    </section>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast">Ouverture de WhatsApp…</div>
+
+  <!-- MODAL -->
+  <div class="backdrop" id="backdrop"></div>
+  <div class="modal" id="modal" aria-hidden="true">
+    <div class="modal-card" role="dialog" aria-modal="true">
+      <button class="topX" id="topX" title="Fermer" type="button">✕</button>
+
+      <div class="modal-head">
+        <strong>RIMAL</strong>
+        <span class="smallCenter" style="padding-right:0;">Commande</span>
+      </div>
+
+      <div class="modal-body">
+        <div class="preview" id="modalPreview"></div>
+
+        <div class="pane">
+          <div class="pill" id="modalTag">—</div>
+
+          <div class="headRow">
+            <div>
+              <h3 id="modalName">—</h3>
+              <p class="muted" id="modalDesc">—</p>
+            </div>
+            <div class="priceBig" id="modalPrice">—</div>
+          </div>
+
+          <div class="grid2">
+            <div class="field">
+              <label>Taille</label>
+              <select id="size">
+                <option value="S">S</option>
+                <option value="M" selected>M</option>
+                <option value="L">L</option>
+                <option value="XL">XL</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label>Quantité</label>
+              <input type="number" id="qty" min="1" value="1" inputmode="numeric" />
+            </div>
+
+            <div class="field" style="grid-column:1 / -1;">
+              <label>Nom (optionnel)</label>
+              <input type="text" id="custName" placeholder="Votre nom" />
+            </div>
+          </div>
+
+          <div class="sumBox" aria-label="Résumé de commande">
+            <div class="sumLine"><span>Produit</span><b id="sumProd">—</b></div>
+            <div class="sumLine"><span>Taille</span><b id="sumSize">—</b></div>
+            <div class="sumLine"><span>Quantité</span><b id="sumQty">—</b></div>
+
+            <div class="sumTotal">
+              <span style="color:var(--muted); font-size:12px;">Total</span>
+              <div class="priceBig" id="sumTotal">—</div>
+            </div>
+          </div>
+
+          <div class="btnRow">
+            <button class="btnGhost" id="copyBtn" type="button">Copier</button>
+            <button class="btnGhost" id="resetBtn" type="button">Reset</button>
+          </div>
+
+          <button class="btnWA" id="orderBtn" type="button">
+            <span class="waIcon">WA</span>
+            Commander sur WhatsApp
+          </button>
+
+          <div class="hint">Un message professionnel sera préparé automatiquement.</div>
+          <div class="smallCenter" id="modalMeta">—</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ✅ رقمك ثابت: 0621198621 => 212621198621
+    const WA_NUMBER = "212621198621";
+
+    // ✅ صور مباشرة (تقدر تبدلهم من بعد)
+    const IMG_JALLABA_1 = "https://commons.wikimedia.org/wiki/Special:FilePath/Woman_in_Djellaba.jpg";
+    const IMG_JALLABA_2 = "https://commons.wikimedia.org/wiki/Special:FilePath/Moroccan_djellaba.jpg";
+    const IMG_TENUE     = "https://commons.wikimedia.org/wiki/Special:FilePath/Ethnie_jacket.jpg";
+
+    const PRODUCTS = [
+      {
+        id:"rml-01",
+        tag:"Jallaba • Femme",
+        name:"JALLABA",
+        price:450,
+        meta:"2 photos • Aperçu",
+        desc:"Jallaba pour femme — aperçu photo (2 images).",
+        images:[IMG_JALLABA_1, IMG_JALLABA_2]
+      },
+      {
+        id:"rml-02",
+        tag:"Jallaba • Femme",
+        name:"JALLABA",
+        price:650,
+        meta:"Photo • Premium",
+        desc:"Jallaba femme — coupe élégante et finition soignée.",
+        images:[IMG_JALLABA_2]
+      },
+      {
+        id:"rml-03",
+        tag:"Tenue • Maroc",
+        name:"Tenue du Maroc",
+        price:520,
+        meta:"Photo • Confort",
+        desc:"Tenue inspirée du Maroc, simple et moderne.",
+        images:[IMG_TENUE]
+      }
+    ];
+
+    const $ = (s)=>document.querySelector(s);
+
+    const productsSection = $("#products");
+    const grid = $("#grid");
+    const loader = $("#loader");
+
+    const openShopHero = $("#openShopHero");
+    const openShopTop = $("#openShopTop");
+
+    const toast = $("#toast");
+
+    const backdrop = $("#backdrop");
+    const modal = $("#modal");
+    const topX = $("#topX");
+
+    const modalPreview = $("#modalPreview");
+    const modalTag = $("#modalTag");
+    const modalName = $("#modalName");
+    const modalDesc = $("#modalDesc");
+    const modalPrice = $("#modalPrice");
+    const modalMeta = $("#modalMeta");
+
+    const qty = $("#qty");
+    const size = $("#size");
+    const custName = $("#custName");
+    const orderBtn = $("#orderBtn");
+
+    // résumé
+    const sumProd = $("#sumProd");
+    const sumSize = $("#sumSize");
+    const sumQty = $("#sumQty");
+    const sumTotal = $("#sumTotal");
+    const copyBtn = $("#copyBtn");
+    const resetBtn = $("#resetBtn");
+
+    // About accordion
+    const about = $("#about");
+    const aboutToggle = $("#aboutToggle");
+    const aboutContent = $("#aboutContent");
+    const aboutBtn = $("#aboutBtn");
+
+    let currentProduct = null;
+    let shopOpened = false;
+
+    function formatDH(n){ return `${Math.round(n)} DH`; }
+    function imgHTML(src){
+      return `<img src="${src}" alt="Produit RIMAL" loading="lazy" referrerpolicy="no-referrer">`;
+    }
+
+    function cardThumbHTML(p){
+      const multi = p.images.length > 1;
+      return `
+        <div class="thumb" data-thumb="${p.id}">
+          <div class="tag">${p.tag}</div>
+          ${imgHTML(p.images[0])}
+          ${multi ? `
+            <button class="navbtn left"  data-prev="${p.id}" type="button" aria-label="Précédent">‹</button>
+            <button class="navbtn right" data-next="${p.id}" type="button" aria-label="Suivant">›</button>
+            <div class="count"><span data-idx="${p.id}">1</span> / ${p.images.length}</div>
+          ` : ``}
+        </div>
+      `;
+    }
+
+    const thumbIndex = new Map();
+
+    function renderProducts(){
+      grid.innerHTML = PRODUCTS.map((p, i)=>`
+        <article class="card" tabindex="0" data-id="${p.id}" style="animation-delay:${Math.min(i*70, 280)}ms">
+          ${cardThumbHTML(p)}
+          <div class="body">
+            <h3 class="name">${p.name}</h3>
+            <p class="desc">${p.desc}</p>
+            <div class="row">
+              <div class="price">${formatDH(p.price)}</div>
+              <div class="small">Ouvrir la fiche</div>
+            </div>
+          </div>
+        </article>
+      `).join("");
+
+      PRODUCTS.forEach(p=>thumbIndex.set(p.id, 0));
+
+      grid.querySelectorAll(".card").forEach(card=>{
+        const open = (e)=>{
+          const t = e.target;
+          if(t && (t.matches("[data-prev]") || t.matches("[data-next]"))) return;
+          openModal(card.dataset.id);
+        };
+        card.addEventListener("click", open);
+        card.addEventListener("keydown", (e)=>{
+          if(e.key === "Enter" || e.key === " "){ e.preventDefault(); open(e); }
+        });
+      });
+
+      grid.querySelectorAll("[data-prev]").forEach(btn=>{
+        btn.addEventListener("click", ()=> shiftThumb(btn.getAttribute("data-prev"), -1));
+      });
+      grid.querySelectorAll("[data-next]").forEach(btn=>{
+        btn.addEventListener("click", ()=> shiftThumb(btn.getAttribute("data-next"), +1));
+      });
+    }
+
+    function shiftThumb(id, dir){
+      const p = PRODUCTS.find(x=>x.id===id);
+      if(!p || p.images.length < 2) return;
+
+      const cur = thumbIndex.get(id) ?? 0;
+      const next = (cur + dir + p.images.length) % p.images.length;
+      thumbIndex.set(id, next);
+
+      const thumb = document.querySelector(`.thumb[data-thumb="${id}"] img`);
+      const idx = document.querySelector(`[data-idx="${id}"]`);
+      if(thumb) thumb.src = p.images[next];
+      if(idx) idx.textContent = String(next + 1);
+    }
+
+    function openShop(){
+      if(shopOpened){
+        productsSection.scrollIntoView({behavior:"smooth", block:"start"});
+        return;
+      }
+      shopOpened = true;
+      productsSection.hidden = false;
+      productsSection.scrollIntoView({behavior:"smooth", block:"start"});
+
+      loader.classList.add("show");
+      grid.innerHTML = "";
+      setTimeout(()=>{
+        loader.classList.remove("show");
+        renderProducts();
+      }, 650);
+    }
+
+    openShopHero.addEventListener("click", openShop);
+    openShopTop.addEventListener("click", openShop);
+
+    // About toggle
+    function toggleAbout(forceOpen){
+      const isOpen = about.classList.contains("acc-open");
+      const willOpen = (typeof forceOpen === "boolean") ? forceOpen : !isOpen;
+
+      about.classList.toggle("acc-open", willOpen);
+      aboutToggle.setAttribute("aria-expanded", String(willOpen));
+      aboutContent.setAttribute("aria-hidden", String(!willOpen));
+
+      if(willOpen){
+        about.scrollIntoView({behavior:"smooth", block:"start"});
+      }
+    }
+    aboutToggle.addEventListener("click", ()=> toggleAbout());
+    aboutBtn.addEventListener("click", (e)=>{
+      e.preventDefault();
+      toggleAbout(true);
+    });
+
+    let modalIndex = 0;
+
+    function modalHTML(p){
+      const multi = p.images.length > 1;
+      return `
+        <div class="preview">
+          <img id="mImg" src="${p.images[0]}" alt="Produit RIMAL" referrerpolicy="no-referrer">
+          ${multi ? `
+            <button class="navbtn left" id="mPrev" type="button" aria-label="Précédent">‹</button>
+            <button class="navbtn right" id="mNext" type="button" aria-label="Suivant">›</button>
+            <div class="count"><span id="mCount">1</span> / ${p.images.length}</div>
+          ` : ``}
+        </div>
+      `;
+    }
+
+    function updateSummary(){
+      if(!currentProduct) return;
+      const q = Math.max(1, parseInt(qty.value || "1", 10));
+      sumProd.textContent = currentProduct.name;
+      sumSize.textContent = size.value;
+      sumQty.textContent = String(q);
+      sumTotal.textContent = formatDH(currentProduct.price * q);
+    }
+
+    function openModal(id){
+      currentProduct = PRODUCTS.find(x=>x.id===id);
+      if(!currentProduct) return;
+
+      modalIndex = 0;
+      modalPreview.innerHTML = modalHTML(currentProduct);
+
+      modalTag.textContent = currentProduct.tag;
+      modalName.textContent = currentProduct.name;
+      modalDesc.textContent = currentProduct.desc;
+      modalPrice.textContent = formatDH(currentProduct.price);
+      modalMeta.textContent = currentProduct.meta;
+
+      qty.value = "1";
+      size.value = "M";
+      custName.value = "";
+
+      backdrop.classList.add("open");
+      modal.classList.add("open");
+      modal.setAttribute("aria-hidden","false");
+      document.body.classList.add("modal-open"); // ✅ مهم
+
+      if(currentProduct.images.length > 1){
+        const mImg = document.getElementById("mImg");
+        const mCount = document.getElementById("mCount");
+        const show = (i)=>{
+          modalIndex = (i + currentProduct.images.length) % currentProduct.images.length;
+          mImg.src = currentProduct.images[modalIndex];
+          mCount.textContent = String(modalIndex + 1);
+        };
+        document.getElementById("mPrev").onclick = ()=> show(modalIndex - 1);
+        document.getElementById("mNext").onclick = ()=> show(modalIndex + 1);
+      }
+
+      [qty, size].forEach(el=>{
+        el.oninput = updateSummary;
+        el.onchange = updateSummary;
+      });
+      updateSummary();
+
+      setTimeout(()=> qty.focus(), 50);
+    }
+
+    function closeModal(){
+      backdrop.classList.remove("open");
+      modal.classList.remove("open");
+      modal.setAttribute("aria-hidden","true");
+      document.body.classList.remove("modal-open"); // ✅ رجّع scroll
+      currentProduct = null;
+    }
+
+    topX.addEventListener("click", closeModal);
+    backdrop.addEventListener("click", closeModal);
+    document.addEventListener("keydown", (e)=>{ if(e.key === "Escape") closeModal(); });
+
+    copyBtn.addEventListener("click", async ()=>{
+      if(!currentProduct) return;
+      const q = Math.max(1, parseInt(qty.value || "1", 10));
+      const lines = [
+        "RIMAL — Résumé de commande",
+        `Produit : ${currentProduct.name}`,
+        `Catégorie : ${currentProduct.tag}`,
+        `Taille : ${size.value}`,
+        `Quantité : ${q}`,
+        `Total : ${formatDH(currentProduct.price * q)}`
+      ].join("\n");
+      try{
+        await navigator.clipboard.writeText(lines);
+        showToast("Résumé copié ✅");
+      }catch{
+        showToast("Copie impossible.");
+      }
+    });
+
+    resetBtn.addEventListener("click", ()=>{
+      qty.value = "1";
+      size.value = "M";
+      custName.value = "";
+      updateSummary();
+      showToast("Réinitialisé ✅");
+    });
+
+    function showToast(text){
+      toast.textContent = text;
+      toast.classList.add("show");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(()=> toast.classList.remove("show"), 1800);
+    }
+
+    orderBtn.addEventListener("click", ()=>{
+      if(!currentProduct) return;
+
+      const q = Math.max(1, parseInt(qty.value || "1", 10));
+      const name = custName.value.trim();
+      const total = currentProduct.price * q;
+
+      const lines = [
+        "Bonjour, je souhaite passer une commande RIMAL :",
+        "",
+        `• Produit : ${currentProduct.name}`,
+        `• Catégorie : ${currentProduct.tag}`,
+        `• Taille : ${size.value}`,
+        `• Quantité : ${q}`,
+        `• Prix unitaire : ${formatDH(currentProduct.price)}`,
+        `• Total : ${formatDH(total)}`,
+        name ? "" : null,
+        name ? `Nom : ${name}` : null,
+        "",
+        "Merci."
+      ].filter(Boolean);
+
+      showToast("Ouverture de WhatsApp…");
+      const text = encodeURIComponent(lines.join("\n"));
+      setTimeout(()=> window.open(`https://wa.me/${WA_NUMBER}?text=${text}`, "_blank"), 350);
+    });
+
+    const year = new Date().getFullYear();
+    $("#y").textContent = year;
+    $("#y2").textContent = year;
+  </script>
+</body>
+</html>
